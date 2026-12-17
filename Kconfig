@@ -1,0 +1,17 @@
+config KBDMOD_PCF8575
+    bool
+    default y
+    depends on DT_HAS_KBDMOD_PCF8575_ENABLED
+    select I2C
+
+config KBDMOD_BATTERY_AA
+    bool
+    default y
+    depends on DT_HAS_KBDMOD_BATTERY_AA_ENABLED
+    depends on SENSOR
+    select ADC
+
+config KBDMOD_STATUS_LEDS
+    bool
+    default y
+    depends on DT_HAS_KBDMOD_STATUS_LEDS_ENABLED

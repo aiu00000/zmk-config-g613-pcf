@@ -1,0 +1,11 @@
+description: Caps Lock and low battery LEDs
+compatible: "kbdmod,status-leds"
+include: base.yaml
+properties:
+  caps-gpios:
+    type: phandle-array
+  low-battery-gpios:
+    type: phandle-array
+  low-battery-percent:
+    type: int
+    default: 15

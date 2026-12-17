@@ -1,0 +1,12 @@
+description: PCF8575 16-bit I2C expander, usable as key matrix outputs
+compatible: "kbdmod,pcf8575"
+include: [i2c-device.yaml, gpio-controller.yaml]
+properties:
+  ngpios:
+    required: true
+    const: 16
+  "#gpio-cells":
+    const: 2
+gpio-cells:
+  - pin
+  - flags

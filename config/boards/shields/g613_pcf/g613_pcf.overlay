@@ -1,0 +1,208 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+
+&pro_micro_i2c {
+    status = "okay";
+    clock-frequency = <400000>;
+
+    pcf8575: pcf8575@20 {
+        compatible = "kbdmod,pcf8575";
+        status = "okay";
+        reg = <0x20>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        ngpios = <16>;
+    };
+};
+
+/ {
+    EXT_POWER {
+        status = "disabled";
+    };
+};
+
+&gpio0 {
+    vcc_always_on {
+        gpio-hog;
+        gpios = <13 GPIO_ACTIVE_HIGH>;
+        output-high;
+    };
+};
+
+/ {
+    status_leds {
+        compatible = "kbdmod,status-leds";
+        caps-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>;
+        low-battery-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;
+        low-battery-percent = <15>;
+    };
+};
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,matrix-transform = &default_transform;
+    };
+
+    default_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        rows = <12>;
+        columns = <11>;
+        map = <
+            RC(0,4) /* SW111 */
+            RC(0,3) /* SW112 */
+            RC(0,1) /* SW113 */
+            RC(0,0) /* SW114 */
+            RC(1,0) /* SW115 */
+            RC(0,10) /* SW1 */
+            RC(1,10) /* SW2 */
+            RC(0,9) /* SW3 */
+            RC(1,9) /* SW4 */
+            RC(0,8) /* SW5 */
+            RC(1,8) /* SW6 */
+            RC(0,7) /* SW7 */
+            RC(1,7) /* SW8 */
+            RC(0,6) /* SW9 */
+            RC(1,6) /* SW10 */
+            RC(0,5) /* SW11 */
+            RC(1,5) /* SW12 */
+            RC(1,4) /* SW13 */
+            RC(1,3) /* SW14 */
+            RC(0,2) /* SW15 */
+            RC(1,2) /* SW16 */
+            RC(2,2) /* SW17 */
+            RC(1,1) /* SW116 */
+            RC(2,1) /* SW117 */
+            RC(3,0) /* SW118 */
+            RC(2,0) /* SW119 */
+            RC(2,10) /* SW18 */
+            RC(3,10) /* SW19 */
+            RC(2,9) /* SW20 */
+            RC(3,9) /* SW21 */
+            RC(2,8) /* SW22 */
+            RC(3,8) /* SW23 */
+            RC(2,7) /* SW24 */
+            RC(3,7) /* SW25 */
+            RC(2,6) /* SW26 */
+            RC(3,6) /* SW27 */
+            RC(2,5) /* SW28 */
+            RC(3,5) /* SW29 */
+            RC(2,4) /* SW30 */
+            RC(3,4) /* SW31 */
+            RC(3,3) /* SW32 */
+            RC(5,2) /* SW33 */
+            RC(4,2) /* SW34 */
+            RC(3,2) /* SW35 */
+            RC(3,1) /* SW36 */
+            RC(5,1) /* SW37 */
+            RC(5,0) /* SW38 */
+            RC(4,0) /* SW39 */
+            RC(5,10) /* SW40 */
+            RC(4,10) /* SW41 */
+            RC(5,9) /* SW42 */
+            RC(4,9) /* SW43 */
+            RC(5,8) /* SW44 */
+            RC(4,8) /* SW45 */
+            RC(5,7) /* SW46 */
+            RC(4,7) /* SW47 */
+            RC(5,6) /* SW48 */
+            RC(4,6) /* SW49 */
+            RC(5,5) /* SW50 */
+            RC(4,5) /* SW51 */
+            RC(5,4) /* SW52 */
+            RC(4,4) /* SW53 */
+            RC(5,3) /* SW54 */
+            RC(4,3) /* SW55 */
+            RC(7,2) /* SW56 */
+            RC(6,2) /* SW57 */
+            RC(4,1) /* SW58 */
+            RC(7,1) /* SW59 */
+            RC(7,0) /* SW60 */
+            RC(6,0) /* SW61 */
+            RC(7,10) /* SW62 */
+            RC(6,10) /* SW63 */
+            RC(7,9) /* SW64 */
+            RC(6,9) /* SW65 */
+            RC(7,8) /* SW66 */
+            RC(6,8) /* SW67 */
+            RC(7,7) /* SW68 */
+            RC(6,7) /* SW69 */
+            RC(7,6) /* SW70 */
+            RC(6,6) /* SW71 */
+            RC(7,5) /* SW72 */
+            RC(6,5) /* SW73 */
+            RC(7,4) /* SW74 */
+            RC(6,3) /* SW75 */
+            RC(6,1) /* SW76 */
+            RC(8,1) /* SW77 */
+            RC(8,0) /* SW78 */
+            RC(8,10) /* SW79 */
+            RC(9,10) /* SW80 */
+            RC(9,9) /* SW81 */
+            RC(8,8) /* SW82 */
+            RC(9,8) /* SW83 */
+            RC(8,7) /* SW84 */
+            RC(9,7) /* SW85 */
+            RC(8,6) /* SW86 */
+            RC(9,6) /* SW87 */
+            RC(8,5) /* SW88 */
+            RC(9,5) /* SW89 */
+            RC(8,4) /* SW90 */
+            RC(9,3) /* SW91 */
+            RC(8,2) /* SW92 */
+            RC(9,1) /* SW93 */
+            RC(11,1) /* SW94 */
+            RC(9,0) /* SW95 */
+            RC(10,0) /* SW96 */
+            RC(11,10) /* SW97 */
+            RC(10,10) /* SW98 */
+            RC(11,9) /* SW99 */
+            RC(10,9) /* SW100 */
+            RC(10,8) /* SW101 */
+            RC(10,5) /* SW102 */
+            RC(11,4) /* SW103 */
+            RC(10,4) /* SW104 */
+            RC(11,3) /* SW105 */
+            RC(10,3) /* SW106 */
+            RC(11,2) /* SW107 */
+            RC(10,2) /* SW108 */
+            RC(10,1) /* SW109 */
+            RC(11,0) /* SW110 */
+        >;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+        debounce-scan-period-ms = <5>; /* leaves time to scan over I2C */
+
+        row-gpios
+            = <&gpio0 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A0 (mcu:006) */
+            , <&gpio0 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A1 (mcu:008) */
+            , <&gpio0 22 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A2 (mcu:022) */
+            , <&gpio0 24 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A3 (mcu:024) */
+            , <&gpio1 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A4 (mcu:100) */
+            , <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A5 (mcu:011) */
+            , <&gpio1 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A6 (mcu:104) */
+            , <&gpio1 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A7 (mcu:106) */
+            , <&gpio0 31 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A8 (mcu:031) */
+            , <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A9 (mcu:029) */
+            , <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A10 (mcu:002) */
+            , <&gpio1 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* A11 (mcu:115) */
+            ;
+
+        col-gpios
+            = <&pcf8575 0 GPIO_ACTIVE_LOW> /* K0 (pcf:0) */
+            , <&pcf8575 1 GPIO_ACTIVE_LOW> /* K1 (pcf:1) */
+            , <&pcf8575 2 GPIO_ACTIVE_LOW> /* K2 (pcf:2) */
+            , <&pcf8575 3 GPIO_ACTIVE_LOW> /* K3 (pcf:3) */
+            , <&pcf8575 4 GPIO_ACTIVE_LOW> /* K4 (pcf:4) */
+            , <&pcf8575 5 GPIO_ACTIVE_LOW> /* K5 (pcf:5) */
+            , <&pcf8575 6 GPIO_ACTIVE_LOW> /* K6 (pcf:6) */
+            , <&pcf8575 7 GPIO_ACTIVE_LOW> /* K7 (pcf:7) */
+            , <&pcf8575 8 GPIO_ACTIVE_LOW> /* K8 (pcf:8) */
+            , <&pcf8575 9 GPIO_ACTIVE_LOW> /* K9 (pcf:9) */
+            , <&pcf8575 10 GPIO_ACTIVE_LOW> /* K10 (pcf:10) */
+            ;
+    };
+};

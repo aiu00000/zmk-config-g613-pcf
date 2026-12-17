@@ -1,0 +1,18 @@
+description: Two AA cells in series, measured through a resistor divider
+compatible: "kbdmod,battery-aa"
+include: base.yaml
+properties:
+  io-channels:
+    required: true
+  output-ohms:
+    type: int
+    required: true
+    description: Resistance between the ADC pin and GND
+  full-ohms:
+    type: int
+    required: true
+    description: Total divider resistance
+  curve:
+    type: array
+    required: true
+    description: Pairs of millivolts and percent, in descending voltage order

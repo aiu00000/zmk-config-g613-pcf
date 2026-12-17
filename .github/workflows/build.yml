@@ -1,0 +1,27 @@
+name: Build ZMK UF2
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: out_fw
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p pub && find out_fw -name "*.uf2" -exec cp {} pub/ \;
+          cd pub && git init && git config user.name "ZMK Builder" && git config user.email "b@users.noreply.github.com"
+          git checkout --orphan firmware && git add . && git commit -m "UF2 ${{ github.sha }}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:firmware
