@@ -1,6 +1,6 @@
 if SHIELD_G613_PCF
 
 config ZMK_KEYBOARD_NAME
-    default "G613 Mod"
+    default "G613 Wireless Mod"
 
 endif
